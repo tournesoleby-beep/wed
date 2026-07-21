@@ -3,370 +3,138 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Victoria & Herbert's Wedding</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Merriweather&display=swap" rel="stylesheet" />
+<title>Victoria & Herbert - Harlem Renaissance Wedding</title>
 <style>
-  /* Reset & base styles */
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap');
+
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
   body {
-    margin: 0;
-    background: linear-gradient(135deg, #046307, #0F52BA);
-    font-family: 'Merriweather', serif;
-    color: #D4AF37;
+    margin: 0; padding: 0;
+    background: #1C1C1C url('https://www.transparenttextures.com/patterns/art-deco.png') repeat;
+    color: #F5F1E9;
+    font-family: 'Montserrat', sans-serif;
     overflow-x: hidden;
   }
-  h1, h2, h3 {
-    font-family: 'Cinzel', serif;
-    text-align: center;
-    margin-top: 0;
+
+  /* Container */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
   }
+
+  /* Header */
   header {
-    background: rgba(0,0,0,0.6);
-    padding: 3rem 1rem 1rem;
-    position: relative;
-    overflow: hidden;
-  }
-  /* Curtain animation */
-  .curtain-left, .curtain-right {
-    position: fixed;
-    top: 0; bottom: 0;
-    width: 50vw;
-    background: #1a1a1a;
-    z-index: 999;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-  }
-  .curtain-left {
-    left: 0;
-    animation-name: curtainOpenLeft;
-  }
-  .curtain-right {
-    right: 0;
-    animation-name: curtainOpenRight;
-  }
-  @keyframes curtainOpenLeft {
-    from { transform: translateX(0); }
-    to { transform: translateX(-100%); }
-  }
-  @keyframes curtainOpenRight {
-    from { transform: translateX(0); }
-    to { transform: translateX(100%); }
-  }
-  /* Hero */
-  .hero {
-    padding: 4rem 1rem 2rem;
-    animation: fadeIn 2s ease-in forwards;
-  }
-  .date {
-    font-size: 1.25rem;
-    margin-bottom: 2rem;
-  }
-  /* Countdown timer styles */
-  #countdown {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    font-size: 2rem;
-    font-weight: bold;
-    font-family: 'Cinzel', serif;
-    margin-bottom: 3rem;
-  }
-  .countdown-segment {
-    background: rgba(212, 175, 55, 0.2);
-    padding: 1rem 1.5rem;
-    border-radius: 10px;
-    min-width: 60px;
     text-align: center;
-    box-shadow: 0 0 10px #D4AF37;
+    padding: 3rem 1rem 2rem;
+    border-bottom: 3px solid #D4AF37;
+    position: relative;
   }
-  /* Navigation */
-  nav {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    margin-bottom: 2rem;
-  }
-  nav a {
+  header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
     color: #D4AF37;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1.1rem;
-    position: relative;
+    text-shadow: 0 0 8px #D4AF37;
+    margin: 0;
+    animation: glow 3s ease-in-out infinite alternate;
   }
-  nav a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    background: #D4AF37;
-    left: 0; bottom: -4px;
-    transition: width 0.3s ease;
-  }
-  nav a:hover::after {
-    width: 100%;
-  }
-  /* RSVP form */
-  #rsvp {
-    max-width: 600px;
-    margin: 0 auto 4rem;
-    background: rgba(0,0,0,0.5);
-    padding: 2rem;
-    border-radius: 12px;
-    animation: fadeIn 3s ease-in forwards;
-  }
-  #rsvp label {
-    display: block;
-    margin: 1rem 0 0.5rem;
-    font-weight: 600;
-  }
-  #rsvp input, #rsvp select, #rsvp textarea {
-    width: 100%;
-    padding: 0.6rem;
-    border-radius: 6px;
-    border: none;
-    font-size: 1rem;
-  }
-  #rsvp button {
-    margin-top: 1.5rem;
-    background: #D4AF37;
-    border: none;
-    padding: 0.8rem 2rem;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 6px;
-    transition: background 0.3s ease;
-  }
-  #rsvp button:hover {
-    background: #b38f1e;
-  }
-  /* FAQ styles */
-  .faq-item {
-    max-width: 600px;
-    margin: 0 auto 2rem;
-    background: rgba(0,0,0,0.5);
-    border-radius: 12px;
-    padding: 1rem 1.5rem;
-    color: #eee;
-  }
-  .faq-question {
-    cursor: pointer;
+  header h2 {
     font-weight: 700;
-    position: relative;
-  }
-  .faq-question::after {
-    content: '+';
-    position: absolute;
-    right: 0;
     font-size: 1.5rem;
-    transition: transform 0.3s ease;
-  }
-  .faq-question.active::after {
-    content: '-';
-  }
-  .faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s ease;
     margin-top: 0.5rem;
+    color: #7B1F3B;
+    letter-spacing: 0.15em;
   }
-  .faq-answer.open {
-    max-height: 300px;
+  header h3 {
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-top: 0.25rem;
+    color: #046307;
+    font-style: italic;
   }
-  /* Fade in keyframe */
-  @keyframes fadeIn {
-    from {opacity: 0; transform: translateY(10px);}
-    to {opacity: 1; transform: translateY(0);}
+
+  /* Schedule Section */
+  section.schedule {
+    margin-top: 3rem;
+    background: rgba(7, 7, 7, 0.85);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 0 20px #D4AF37;
+    border: 2px solid #D4AF37;
+    animation: slideFadeIn 1.5s ease forwards;
+    opacity: 0;
+  }
+  section.schedule h2 {
+    color: #D4AF37;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #7B1F3B;
+    padding-bottom: 0.5rem;
+  }
+  .schedule-item {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+    border-left: 4px solid #046307;
+    transition: border-color 0.3s ease;
+  }
+  .schedule-item:hover {
+    border-color: #D4AF37;
+  }
+  .time {
+    font-weight: 700;
+    color: #D4AF37;
+    margin-right: 0.5rem;
+  }
+
+  /* Animations */
+  @keyframes glow {
+    from { text-shadow: 0 0 8px #D4AF37; }
+    to { text-shadow: 0 0 20px #FFD700; }
+  }
+  @keyframes slideFadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 2.8rem;
+    }
+    section.schedule {
+      padding: 1rem;
+    }
   }
 </style>
 </head>
 <body>
-
-<!-- Curtain animation on page load -->
-<div class="curtain-left"></div>
-<div class="curtain-right"></div>
-
-<header>
-  <div class="hero">
+  <header>
     <h1>Victoria Pacheco & Herbert Aldridge</h1>
-    <p class="date">February 7, 2027 | Midland Hotel, Chicago</p>
-    <div id="countdown">
-      <div class="countdown-segment"><span id="days">00</span><br>Days</div>
-      <div class="countdown-segment"><span id="hours">00</span><br>Hours</div>
-      <div class="countdown-segment"><span id="minutes">00</span><br>Minutes</div>
-      <div class="countdown-segment"><span id="seconds">00</span><br>Seconds</div>
-    </div>
-  </div>
-  <nav>
-    <a href="#rsvp">RSVP</a>
-    <a href="#schedule">Schedule</a>
-    <a href="#venue">Venue</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-</header>
+    <h2>February 7, 2027 | Midland Hotel, Chicago</h2>
+    <h3>Dress Code: Black Tie - Jewel Tones Only (No Black or White)</h3>
+  </header>
 
-<main>
-  <!-- RSVP Form -->
-  <section id="rsvp">
-    <h2>Kindly RSVP</h2>
-    <form>
-      <label for="name">Full Name</label>
-      <input type="text" id="name" required />
-      
-      <label for="email">Email</label>
-      <input type="email" id="email" required />
-      
-      <label for="attending">Will you attend?</label>
-      <select id="attending" required>
-        <option value="">Select an option</option>
-        <option value="yes">Yes, can’t wait!</option>
-        <option value="no">No, sadly</option>
-      </select>
-      
-      <label for="meal">Meal Preference</label>
-      <select id="meal" required>
-        <option value="">Select your meal</option>
-        <option value="beef">Beef</option>
-        <option value="chicken">Chicken</option>
-        <option value="vegetarian">Vegetarian</option>
-      </select>
-      
-      <button type="submit">Submit RSVP</button>
-    </form>
-  </section>
-
-  <!-- Schedule -->
-  <section id="schedule" style="max-width:700px; margin: 0 auto 4rem; color:#D4AF37;">
-    <h2>Schedule</h2>
-    <ul>
-      <li><strong>2:30 PM:</strong> Guests arrive - Welcome champagne</li>
-      <li><strong>3:00 PM:</strong> Wedding ceremony begins</li>
-      <li><strong>4:00 PM:</strong> Cocktail hour & intermission</li>
-      <li><strong>6:00 PM:</strong> Dinner & speeches</li>
-      <li><strong>8:00 PM:</strong> Cast party</li>
-      <li><strong>11:00 PM:</strong> Roll credits</li>
-    </ul>
-  </section>
-
-  <!-- Venue & Accommodations -->
-  <section id="venue" style="max-width:700px; margin: 0 auto 4rem; color:#D4AF37;">
-    <h2>Venue & Accommodations</h2>
-    <p>The Midland Hotel, Chicago</p>
-    <p>Hotel block available at the venue.</p>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2968.821167052407!2d-87.62979868454267!3d41.87811497922169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e2ccf9de02eab%3A0x6e90bf3d31a14a8b!2sMidland%20Hotel%2C%20Chicago%2C%20IL!5e0!3m2!1sen!2sus!4v1626874856723!5m2!1sen!2sus" width="100%" height="300" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
-  </section>
-
-  <!-- FAQ Section -->
-  <section id="faq" style="max-width:700px; margin: 0 auto 4rem; color:#D4AF37;">
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="faq-item">
-      <div class="faq-question">What time should I arrive?</div>
-      <div class="faq-answer">
-        Guests are welcome to arrive starting at 2:30 PM. The ceremony will begin promptly at 3:00 PM.
-      </div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Can I bring a plus one?</div>
-      <div class="faq-answer">
-        Please check your invitation for details. If a guest name is included, we’d love for them to join.
-      </div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Are kids invited?</div>
-      <div class="faq-answer">
-        This is an adults-only affair. We adore your little stars but thank you for understanding.
-      </div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">Where are you registered?</div>
-      <div class="faq-answer">
-        Your presence is the greatest gift! If you wish, you can find our registry <a href="#" style="color:#D4AF37; text-decoration:underline;">here</a> and honeymoon fund on PayPal <a href="#" style="color:#D4AF37; text-decoration:underline;">here</a>.
-      </div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-question">What will the weather be like?</div>
-      <div class="faq-answer">
-        All events are indoors at the venue. Elegant outerwear recommended for arrival and departure.
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- Background music with on/off -->
-<audio id="bg-music" loop>
-  <source src="https://example.com/harlem-jazz.mp3" type="audio/mpeg" />
-  Your browser does not support the audio element.
-</audio>
-<button id="music-toggle" style="position:fixed; bottom:20px; right:20px; background:#D4AF37; border:none; padding:10px 15px; border-radius:50px; cursor:pointer; font-weight:bold; box-shadow: 0 0 10px #D4AF37;">
-  🎵 Play Music
-</button>
-
-<script>
-  // Countdown Timer
-  const eventDate = new Date('February 7, 2027 15:00:00').getTime();
-  const daysSpan = document.getElementById('days');
-  const hoursSpan = document.getElementById('hours');
-  const minutesSpan = document.getElementById('minutes');
-  const secondsSpan = document.getElementById('seconds');
-
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = eventDate - now;
-
-    if (distance < 0) {
-      daysSpan.textContent = '00';
-      hoursSpan.textContent = '00';
-      minutesSpan.textContent = '00';
-      secondsSpan.textContent = '00';
-      clearInterval(timerInterval);
-      return;
-    }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    daysSpan.textContent = days.toString().padStart(2, '0');
-    hoursSpan.textContent = hours.toString().padStart(2, '0');
-    minutesSpan.textContent = minutes.toString().padStart(2, '0');
-    secondsSpan.textContent = seconds.toString().padStart(2, '0');
-  }
-
-  const timerInterval = setInterval(updateCountdown, 1000);
-  updateCountdown();
-
-  // FAQ Accordion
-  document.querySelectorAll('.faq-question').forEach(q => {
-    q.addEventListener('click', () => {
-      q.classList.toggle('active');
-      const answer = q.nextElementSibling;
-      if (answer.classList.contains('open')) {
-        answer.classList.remove('open');
-      } else {
-        answer.classList.add('open');
-      }
-    });
-  });
-
-  // Background music toggle
-  const music = document.getElementById('bg-music');
-  const musicBtn = document.getElementById('music-toggle');
-  let musicPlaying = false;
-
-  musicBtn.addEventListener('click', () => {
-    if (musicPlaying) {
-      music.pause();
-      musicBtn.textContent = '🎵 Play Music';
-    } else {
-      music.play();
-      musicBtn.textContent = '🔇 Pause Music';
-    }
-    musicPlaying = !musicPlaying;
-  });
-
-  // Optional: Auto start music muted or off due to browser policies
-  music.volume = 0.3;
-
-</script>
+  <main class="container">
+    <section class="schedule" aria-label="Wedding Schedule">
+      <h2>Wedding Day Schedule</h2>
+      <div class="schedule-item"><span class="time">2:30 PM</span> Guests Arrive & Welcome Champagne</div>
+      <div class="schedule-item"><span class="time">3:00 PM</span> Wedding Ceremony Begins</div>
+      <div class="schedule-item"><span class="time">4:00 PM</span> Cocktail Hour & Intermission</div>
+      <div class="schedule-item"><span class="time">6:00 PM</span> Dinner & Speeches</div>
+      <div class="schedule-item"><span class="time">8:00 PM</span> Cast Party</div>
+      <div class="schedule-item"><span class="time">11:00 PM</span> Roll Credits</div>
+    </section>
+  </main>
 </body>
 </html>
