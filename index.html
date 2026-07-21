@@ -3,117 +3,739 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Victoria & Herbert's Wedding</title>
+<title>Victoria &amp; Herbert — The Velvet Rose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Raleway:wght@400;600&display=swap');
-
-  /* General Styles */
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Raleway', sans-serif;
-    background: linear-gradient(135deg, #0b1d51, #7b1f3b);
-    color: #f5f1e9;
-    overflow-x: hidden;
+  :root{
+    --black:#0b0908;
+    --black-deep:#050403;
+    --burgundy:#7a1220;
+    --burgundy-light:#a3202f;
+    --burgundy-glow: rgba(163,32,47,0.35);
+    --gold:#c9a04a;
+    --gold-light:#e6c878;
+    --cream:#f2e8d3;
+    --cream-dim: #cdbfa4;
+    --plum:#2c1526;
+    --plum-light:#3d1e37;
+    --emerald:#1f5c4a;
+    --sapphire:#1c3f66;
+    --amethyst:#4a1e5c;
+    --ruby:#7a1220;
+    --line: rgba(201,160,74,0.35);
   }
 
-  /* Hero Section */
-  .hero {
-    position: relative;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: url('https://example.com/art-deco-pattern.jpg') no-repeat center center/cover;
-    color: #f5f1e9;
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--black);
+    color:var(--cream);
+    font-family:'EB Garamond', serif;
+    font-size:18px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--burgundy); color:var(--cream);}
+
+  h1,h2,h3,.display{
+    font-family:'Bodoni Moda', serif;
+    font-weight:600;
+    letter-spacing:0.02em;
+    margin:0;
+  }
+  .script{
+    font-family:'Pinyon Script', cursive;
+    font-weight:400;
+    line-height:1;
+  }
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.78rem;
+    color:var(--gold);
   }
 
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 1;
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- Film strip divider ---------- */
+  .filmstrip{
+    height:22px;
+    width:100%;
+    background:
+      repeating-linear-gradient(90deg, var(--black-deep) 0 10px, transparent 10px 22px),
+      linear-gradient(var(--gold), var(--gold));
+    background-size: 22px 100%, 100% 4px;
+    background-position: 0 0, 0 9px;
+    background-repeat: repeat-x, no-repeat;
+    position:relative;
+    opacity:0.85;
+  }
+  .filmstrip::before,.filmstrip::after{
+    content:"";
+    position:absolute;
+    top:50%; transform:translateY(-50%);
+    width:100%; height:22px;
+    background-image: radial-gradient(circle, var(--black) 4px, transparent 4.5px);
+    background-size:22px 22px;
+    background-position: 0 center;
+  }
+  .filmstrip::before{ top:2px; }
+  .filmstrip::after{ bottom:2px; top:auto; }
+
+  /* ---------- Curtain intro ---------- */
+  #curtain{
+    position:fixed; inset:0; z-index:9999;
+    display:flex;
+    pointer-events:none;
+  }
+  .curtain-half{
+    width:50%; height:100%;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,0.5), rgba(0,0,0,0) 6%, rgba(0,0,0,0) 94%, rgba(0,0,0,0.5)),
+      repeating-linear-gradient(90deg, var(--burgundy) 0 26px, var(--burgundy-light) 26px 34px),
+      radial-gradient(ellipse at center, #8c1622, #5c0d17 80%);
+    background-blend-mode: multiply, normal;
+    box-shadow: inset 0 0 120px rgba(0,0,0,0.6);
+    transition: transform 1.6s cubic-bezier(.77,0,.18,1);
+    position:relative;
+  }
+  .curtain-half.left{ transform-origin:left; }
+  .curtain-half.right{ transform-origin:right; }
+  #curtain.open .curtain-half.left{ transform:translateX(-100%); }
+  #curtain.open .curtain-half.right{ transform:translateX(100%); }
+  #curtain.hide{ display:none; }
+  .curtain-mark{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    text-align:center; color:var(--gold-light);
+    opacity:1; transition:opacity .6s ease;
+    z-index:2;
+  }
+  #curtain.open .curtain-mark{ opacity:0; }
+  .curtain-mark .rose{ font-size:2.6rem; margin-bottom:0.4rem; }
+  .curtain-mark .cs{ font-family:'Pinyon Script',cursive; font-size:2.2rem; }
+  .curtain-mark small{ display:block; letter-spacing:0.4em; font-family:'Cormorant Garamond',serif; font-size:0.75rem; text-transform:uppercase; margin-top:0.5rem; color:var(--gold);}
+
+  /* ---------- Music toggle ---------- */
+  #music-toggle{
+    position:fixed; top:22px; right:22px; z-index:500;
+    width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 55%, #8a6a24 100%);
+    border:2px solid var(--black-deep);
+    box-shadow:0 0 0 2px var(--gold), 0 4px 14px rgba(0,0,0,0.5);
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--black-deep);
+    transition:transform .3s ease;
+  }
+  #music-toggle:hover{ transform:scale(1.08); }
+  #music-toggle svg{ width:22px; height:22px; }
+  #music-toggle.muted .bars rect{ animation:none !important; opacity:0.35;}
+  .bars rect{
+    transform-origin:bottom;
+    animation:eq 0.9s ease-in-out infinite alternate;
+  }
+  .bars rect:nth-child(1){ animation-delay:0s; }
+  .bars rect:nth-child(2){ animation-delay:0.2s; }
+  .bars rect:nth-child(3){ animation-delay:0.4s; }
+  @keyframes eq{ from{transform:scaleY(0.35);} to{transform:scaleY(1);} }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:400;
+    display:flex; justify-content:center; gap:clamp(14px,3vw,40px);
+    padding:16px 12px;
+    background:linear-gradient(180deg, rgba(5,4,3,0.92), rgba(5,4,3,0));
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+  }
+  nav a{ text-decoration:none; color:var(--cream-dim); padding-bottom:4px; border-bottom:1px solid transparent; transition: color .3s, border-color .3s; white-space:nowrap;}
+  nav a:hover{ color:var(--gold-light); border-color:var(--gold);}
+
+  section{ position:relative; padding:110px 6vw 100px; max-width:1100px; margin:0 auto; }
+
+  /* ---------- Hero / Marquee ---------- */
+  #hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding-top:70px;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(122,18,32,0.45), transparent 60%),
+      radial-gradient(ellipse at 50% 110%, rgba(74,30,92,0.28), transparent 55%),
+      var(--black);
+    max-width:none;
+  }
+  .marquee-frame{
+    border:2px solid var(--gold);
+    padding:clamp(28px,5vw,56px) clamp(20px,6vw,70px);
+    position:relative;
+    box-shadow: 0 0 0 8px var(--black), 0 0 0 10px var(--gold-light);
+  }
+  .marquee-frame::before,.marquee-frame::after{
+    content:"";
+    position:absolute; width:10px; height:10px; border-radius:50%;
+    background:var(--gold-light);
+    box-shadow: 0 0 8px 2px var(--gold-light);
+    top:-16px;
+  }
+  .marquee-frame::before{ left:-16px; }
+  .marquee-frame::after{ right:-16px; }
+  .bulbs{
+    position:absolute; inset:-16px;
+    pointer-events:none;
+  }
+  .bulbs span{
+    position:absolute; width:8px; height:8px; border-radius:50%;
+    background:var(--gold-light);
+    box-shadow:0 0 6px 2px var(--gold-light);
+    animation: twinkle 1.6s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  .now-showing{ font-family:'Cormorant Garamond',serif; letter-spacing:0.5em; text-transform:uppercase; color:var(--gold); font-size:0.75rem; margin-bottom:18px;}
+  .hero-names{
+    font-size:clamp(2.6rem, 8vw, 5.4rem);
+    color:var(--cream);
+    line-height:1.05;
+  }
+  .hero-and{
+    font-family:'Pinyon Script',cursive;
+    color:var(--gold-light);
+    font-size:clamp(2rem,6vw,3.4rem);
+    display:block;
+    margin: 0.1em 0;
+  }
+  .hero-sub{
+    margin-top:22px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1rem,2.4vw,1.35rem);
+    letter-spacing:0.12em;
+    color:var(--cream-dim);
+  }
+  .hero-sub strong{ color:var(--gold-light); font-weight:600; letter-spacing:0.05em; }
+
+  .countdown{
+    margin-top:44px;
+    display:flex; gap:clamp(10px,3vw,26px);
+    flex-wrap:wrap; justify-content:center;
+  }
+  .countdown div{
+    min-width:76px;
+    text-align:center;
+  }
+  .countdown .num{
+    font-family:'Bodoni Moda',serif;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--black-deep);
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);
+    border-radius:6px;
+    padding:10px 6px;
+    box-shadow: 0 0 0 1px var(--black-deep), 0 6px 18px rgba(0,0,0,0.5);
+  }
+  .countdown .lbl{
+    display:block; margin-top:8px;
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:0.25em; text-transform:uppercase;
+    font-size:0.68rem; color:var(--cream-dim);
   }
 
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    animation: fadeIn 2s ease-in-out;
+  .scroll-cue{
+    margin-top:56px;
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:0.3em; text-transform:uppercase; font-size:0.7rem;
+    color:var(--cream-dim);
+    animation: floaty 2.4s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+  /* ---------- Section heads ---------- */
+  .head{ text-align:center; margin-bottom:56px; }
+  .head h2{ font-size:clamp(2rem,5vw,3rem); color:var(--cream); margin-top:10px; }
+  .head p{ font-family:'Cormorant Garamond',serif; color:var(--cream-dim); max-width:520px; margin:14px auto 0; font-size:1.05rem;}
+
+  /* ---------- Story ---------- */
+  #story{ text-align:center; }
+  #story .lede{
+    font-size:clamp(1.15rem,2.6vw,1.5rem);
+    max-width:640px; margin:0 auto; color:var(--cream);
+    font-family:'Cormorant Garamond', serif; font-style:italic; line-height:1.75;
+  }
+  #story .lede .script{ font-size:1.6em; color:var(--gold-light); }
+
+  /* ---------- Programme / Reels ---------- */
+  .reel{
+    display:grid; grid-template-columns:96px 1fr; gap:0 28px;
+    padding:30px 0; border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .reel:last-child{border-bottom:none;}
+  .reel-time{
+    font-family:'Bodoni Moda',serif; color:var(--gold-light); font-size:1.15rem; padding-top:2px; white-space:nowrap;
+  }
+  .reel-reel{
+    font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--cream-dim); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:6px; display:block;
+  }
+  .reel-title{ font-family:'Bodoni Moda',serif; font-size:1.5rem; color:var(--cream); margin-bottom:6px;}
+  .reel-desc{ font-family:'Cormorant Garamond',serif; color:var(--cream-dim); font-size:1.02rem; max-width:520px;}
+
+  /* ---------- Venue / Accommodations ---------- */
+  .venue-grid{
+    display:grid; grid-template-columns:1.1fr 1fr; gap:44px; align-items:center;
+  }
+  .venue-card{
+    border:1px solid var(--line); padding:34px; background:linear-gradient(180deg, var(--plum), var(--plum-light));
+  }
+  .venue-card h3{ color:var(--gold-light); font-size:1.5rem; margin-bottom:14px;}
+  .venue-card p{ font-family:'Cormorant Garamond',serif; color:var(--cream-dim); margin:0 0 10px; }
+  .venue-card .addr{ color:var(--cream); font-size:1.1rem; }
+  .btn{
+    display:inline-block; margin-top:16px;
+    padding:12px 26px;
+    border:1px solid var(--gold);
+    color:var(--gold-light);
+    text-decoration:none;
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:0.2em; text-transform:uppercase; font-size:0.78rem;
+    transition: background .3s, color .3s;
+  }
+  .btn:hover{ background:var(--gold); color:var(--black-deep); }
+  .map-wrap{ border:1px solid var(--line); overflow:hidden; filter:grayscale(0.4) sepia(0.15) contrast(1.05); }
+  .map-wrap iframe{ width:100%; height:340px; border:0; display:block; }
+
+  .block-note{
+    margin-top:36px; padding:22px 26px; border:1px dashed var(--gold);
+    font-family:'Cormorant Garamond',serif; color:var(--cream);
+    text-align:center;
+  }
+  .block-note strong{ color:var(--gold-light); }
+
+  /* ---------- Dress code ---------- */
+  .swatches{ display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin:36px 0; }
+  .swatch{ text-align:center; }
+  .swatch .chip{ width:64px; height:64px; border-radius:50%; margin:0 auto 10px; box-shadow: inset 0 0 12px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.4); }
+  .swatch span{ font-family:'Cormorant Garamond',serif; letter-spacing:0.15em; text-transform:uppercase; font-size:0.7rem; color:var(--cream-dim); }
+  .no-list{
+    display:flex; gap:20px; justify-content:center; margin-top:26px; flex-wrap:wrap;
+    font-family:'Cormorant Garamond', serif; font-size:0.95rem; color:var(--cream-dim);
+  }
+  .no-list .x{ color:var(--burgundy-light); margin-right:6px; }
+
+  /* ---------- RSVP ticket ---------- */
+  #rsvp{ }
+  .ticket{
+    background: linear-gradient(180deg, #171210, #0d0a09);
+    border:1px solid var(--gold);
+    position:relative;
+    max-width:640px; margin:0 auto;
+    padding:40px clamp(20px,5vw,48px) 36px;
+  }
+  .ticket::before, .ticket::after{
+    content:""; position:absolute; width:26px; height:26px; border-radius:50%;
+    background:var(--black); top:50%; transform:translateY(-50%);
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+  .ticket::before{ left:-13px; }
+  .ticket::after{ right:-13px; }
+  .ticket-top{ display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px dashed var(--line); padding-bottom:20px; margin-bottom:26px;}
+  .ticket-top .admit{ font-family:'Bodoni Moda',serif; font-size:1.6rem; color:var(--gold-light); }
+  .ticket-top .no{ font-family:'Cormorant Garamond',serif; color:var(--cream-dim); font-size:0.85rem; letter-spacing:0.15em;}
+
+  form.ticket-form{ display:flex; flex-direction:column; gap:20px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field label{
+    font-family:'Cormorant Garamond',serif; letter-spacing:0.18em; text-transform:uppercase; font-size:0.72rem; color:var(--gold);
+  }
+  .field input[type=text], .field input[type=email], .field select, .field textarea{
+    background:transparent; border:none; border-bottom:1px solid var(--line);
+    color:var(--cream); font-family:'EB Garamond',serif; font-size:1.05rem;
+    padding:8px 2px; outline:none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--gold); }
+  .field textarea{ resize:vertical; min-height:70px; }
+  .radio-row{ display:flex; gap:26px; flex-wrap:wrap; }
+  .radio-row label{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Cormorant Garamond', serif; text-transform:none; letter-spacing:0.02em; font-size:1rem; color:var(--cream);
+  }
+  .radio-row input{ accent-color:var(--gold); width:16px; height:16px; }
+  .ticket-submit{
+    margin-top:10px;
+    background:var(--gold);
+    border:none; color:var(--black-deep);
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:0.2em; text-transform:uppercase; font-size:0.85rem;
+    padding:14px; cursor:pointer;
+    transition:background .3s;
+  }
+  .ticket-submit:hover{ background:var(--gold-light); }
+  #rsvp-success{
+    display:none; text-align:center; padding:30px 10px;
+    font-family:'Bodoni Moda',serif; color:var(--gold-light); font-size:1.3rem;
+  }
+  #rsvp-success small{ display:block; margin-top:10px; font-family:'Cormorant Garamond',serif; color:var(--cream-dim); font-size:0.95rem;}
+
+  /* ---------- Footer / Credits ---------- */
+  footer{
+    background:var(--black-deep);
+    text-align:center;
+    padding:90px 6vw 60px;
+    border-top:1px solid var(--line);
+  }
+  .credits-roll{ max-width:420px; margin:0 auto; overflow:hidden; height:230px; position:relative; -webkit-mask-image: linear-gradient(180deg, transparent, black 15%, black 85%, transparent); mask-image: linear-gradient(180deg, transparent, black 15%, black 85%, transparent);}
+  .credits-track{ animation: roll 16s linear infinite; }
+  .credits-track div{ margin-bottom:18px; font-family:'Cormorant Garamond',serif; color:var(--cream-dim); font-size:0.95rem; letter-spacing:0.08em;}
+  .credits-track div b{ display:block; color:var(--gold-light); font-family:'Bodoni Moda',serif; font-size:1.1rem; letter-spacing:0.02em; margin-bottom:2px;}
+  @keyframes roll{ 0%{ transform:translateY(100%);} 100%{ transform:translateY(-100%);} }
+  footer .fin{ margin-top:30px; font-family:'Pinyon Script',cursive; font-size:2.2rem; color:var(--gold-light); }
+  footer .tiny{ margin-top:14px; font-family:'Cormorant Garamond',serif; letter-spacing:0.2em; text-transform:uppercase; font-size:0.68rem; color:var(--cream-dim); }
+
+  @media (max-width:760px){
+    .venue-grid{ grid-template-columns:1fr; }
+    nav{ gap:12px; font-size:0.62rem; overflow-x:auto; justify-content:flex-start; padding-left:18px; padding-right:18px;}
+    .reel{ grid-template-columns:1fr; gap:6px; }
+    .reel-time{ padding-top:0; }
   }
 
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 4rem;
-    margin: 0;
-    color: #d4af37;
-    text-shadow: 0 0 10px #d4af37;
-  }
-
-  .hero h2 {
-    font-size: 1.5rem;
-    margin: 1rem 0;
-    color: #e0c97f;
-    letter-spacing: 0.1em;
-  }
-
-  .hero p {
-    font-size: 1.2rem;
-    margin: 1rem 0;
-    font-style: italic;
-  }
-
-  .hero button {
-    padding: 0.75rem 2rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #0b1d51;
-    background: #d4af37;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s ease;
-  }
-
-  .hero button:hover {
-    background: #e0c97f;
-  }
-
-  /* Animations */
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    .hero h1 {
-      font-size: 2.5rem;
-    }
-    .hero h2 {
-      font-size: 1.2rem;
-    }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
   }
 </style>
 </head>
 <body>
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Victoria & Herbert</h1>
-      <h2>February 7, 2027 | Midland Hotel, Chicago</h2>
-      <p>Join us for an unforgettable celebration of love and glamour.</p>
-      <button>RSVP Now</button>
+
+<!-- Curtain intro -->
+<div id="curtain">
+  <div class="curtain-half left"></div>
+  <div class="curtain-half right"></div>
+  <div class="curtain-mark">
+    <div class="rose">🌹</div>
+    <div class="cs">The Velvet Rose</div>
+    <small>Please, take your seats</small>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="bgm" loop preload="none">
+  <source src="jazz.mp3" type="audio/mpeg">
+</audio>
+<button id="music-toggle" class="muted" aria-label="Toggle music" title="Toggle music">
+  <svg viewBox="0 0 24 24" fill="none" class="bars">
+    <rect x="4" y="10" width="3" height="8" rx="1" fill="currentColor"/>
+    <rect x="10.5" y="6" width="3" height="12" rx="1" fill="currentColor"/>
+    <rect x="17" y="12" width="3" height="6" rx="1" fill="currentColor"/>
+  </svg>
+</button>
+
+<nav>
+  <a href="#hero">Now Showing</a>
+  <a href="#story">Prologue</a>
+  <a href="#programme">Feature</a>
+  <a href="#venue">Venue</a>
+  <a href="#wardrobe">Wardrobe</a>
+  <a href="#rsvp">R.S.V.P.</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="now-showing">Now Showing — One Night Only</div>
+  <div class="marquee-frame">
+    <div class="bulbs" id="bulbs"></div>
+    <h1 class="hero-names">
+      Victoria Pacheco
+      <span class="hero-and">&amp;</span>
+      Herbert Aldridge
+    </h1>
+    <div class="hero-sub">
+      <strong>Sunday, February 7, 2027</strong> · The Midland Hotel · Chicago
     </div>
-  </section>
+  </div>
+
+  <div class="countdown" id="countdown">
+    <div><div class="num" id="cd-days">00</div><span class="lbl">Days</span></div>
+    <div><div class="num" id="cd-hours">00</div><span class="lbl">Hours</span></div>
+    <div><div class="num" id="cd-mins">00</div><span class="lbl">Minutes</span></div>
+    <div><div class="num" id="cd-secs">00</div><span class="lbl">Seconds</span></div>
+  </div>
+
+  <div class="scroll-cue">Curtain rises ↓</div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="head">
+    <div class="eyebrow">A Word From The Director</div>
+    <h2>The Prologue</h2>
+  </div>
+  <p class="lede">
+    Somewhere behind a velvet drape, in a room that hums with candlelight and horns,
+    two people who have spent years writing each other into the story are finally
+    ready to make it official. <span class="script">Victoria &amp; Herbert</span> request the pleasure
+    of your company for an evening steeped in 1940s glamour — equal parts sensual speakeasy,
+    late-night supper club, and joyful, brassy celebration that runs well past midnight.
+  </p>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- PROGRAMME -->
+<section id="programme">
+  <div class="head">
+    <div class="eyebrow">The Feature Presentation</div>
+    <h2>Order of the Evening</h2>
+    <p>Doors open at 2:30 PM sharp with a glass of welcome champagne — the show waits for no one.</p>
+  </div>
+
+  <div class="reel">
+    <div class="reel-time">2:30 PM</div>
+    <div>
+      <span class="reel-reel">Reel I — Doors Open</span>
+      <div class="reel-title">Welcome Champagne</div>
+      <div class="reel-desc">Arrive, find your seat, and toast the beginning of the show with a glass of something cold.</div>
+    </div>
+  </div>
+  <div class="reel">
+    <div class="reel-time">3:00 PM</div>
+    <div>
+      <span class="reel-reel">Reel II — The Feature Begins</span>
+      <div class="reel-title">Wedding Ceremony</div>
+      <div class="reel-desc">Victoria &amp; Herbert say "I do" — a moment we'd hate for you to miss.</div>
+    </div>
+  </div>
+  <div class="reel">
+    <div class="reel-time">4:00 PM</div>
+    <div>
+      <span class="reel-reel">Reel III — Intermission</span>
+      <div class="reel-title">Cocktail Hour</div>
+      <div class="reel-desc">Cocktails, conversation, and a little casino-lounge mischief while the room resets.</div>
+    </div>
+  </div>
+  <div class="reel">
+    <div class="reel-time">6:00 PM</div>
+    <div>
+      <span class="reel-reel">Reel IV — Second Act</span>
+      <div class="reel-title">Dinner &amp; Speeches</div>
+      <div class="reel-desc">A late-night Italian supper club affair: abundant plates, flowing wine, and a few words from the people who know us best.</div>
+    </div>
+  </div>
+  <div class="reel">
+    <div class="reel-time">8:00 PM</div>
+    <div>
+      <span class="reel-reel">Reel V — The Finale</span>
+      <div class="reel-title">Cast Party</div>
+      <div class="reel-desc">The band goes big and brassy, the floor fills, and things get properly, joyfully chaotic.</div>
+    </div>
+  </div>
+  <div class="reel">
+    <div class="reel-time">11:00 PM</div>
+    <div>
+      <span class="reel-reel">Reel VI — House Lights</span>
+      <div class="reel-title">Roll Credits</div>
+      <div class="reel-desc">One last dance, one last toast, and a send-off worthy of the closing scene.</div>
+    </div>
+  </div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- VENUE -->
+<section id="venue">
+  <div class="head">
+    <div class="eyebrow">Where To Find Us</div>
+    <h2>The Venue</h2>
+  </div>
+  <div class="venue-grid">
+    <div class="venue-card">
+      <h3>The Midland Hotel</h3>
+      <p class="addr">172 W Adams St, Chicago, IL 60603</p>
+      <p>Our ceremony, cocktail hour, dinner, and cast party all unfold within the Midland's storied walls — no need to go anywhere else all evening.</p>
+      <a class="btn" href="https://maps.google.com/?q=The+Midland+Hotel+172+W+Adams+St+Chicago+IL" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+    <div class="map-wrap">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=The%20Midland%20Hotel%2C%20172%20W%20Adams%20St%2C%20Chicago%2C%20IL&output=embed">
+      </iframe>
+    </div>
+  </div>
+
+  <div class="block-note">
+    <strong>Accommodations —</strong> We've reserved a room block at The Midland Hotel so the party never really has to end.
+    Mention <strong>“Pacheco–Aldridge Wedding”</strong> when booking to receive our rate.
+    <div style="margin-top:14px;"><a class="btn" href="#" onclick="alert('Add your hotel booking link here.'); return false;">Book Your Room</a></div>
+  </div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- WARDROBE -->
+<section id="wardrobe">
+  <div class="head">
+    <div class="eyebrow">Costume Department</div>
+    <h2>Wardrobe Direction</h2>
+    <p>Black tie. Floor-length gowns, and tuxes optional — a sharp suit plays the part beautifully too.</p>
+  </div>
+
+  <div class="swatches">
+    <div class="swatch"><div class="chip" style="background:radial-gradient(circle at 35% 30%, #2a8f70, var(--emerald));"></div><span>Emerald</span></div>
+    <div class="swatch"><div class="chip" style="background:radial-gradient(circle at 35% 30%, #2f5f92, var(--sapphire));"></div><span>Sapphire</span></div>
+    <div class="swatch"><div class="chip" style="background:radial-gradient(circle at 35% 30%, #6b2c85, var(--amethyst));"></div><span>Amethyst</span></div>
+    <div class="swatch"><div class="chip" style="background:radial-gradient(circle at 35% 30%, var(--burgundy-light), var(--ruby));"></div><span>Ruby</span></div>
+    <div class="swatch"><div class="chip" style="background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold));"></div><span>Champagne Gold</span></div>
+  </div>
+
+  <div class="no-list">
+    <div><span class="x">✕</span>No black</div>
+    <div><span class="x">✕</span>No white</div>
+    <div><span class="x">✓</span>Jewel tones only</div>
+    <div><span class="x">✓</span>Pattern &amp; fringe encouraged</div>
+  </div>
+</section>
+
+<div class="filmstrip"></div>
+
+<!-- RSVP -->
+<section id="rsvp">
+  <div class="head">
+    <div class="eyebrow">Admit One</div>
+    <h2>R.S.V.P.</h2>
+    <p>Kindly reply by December 7, 2026 so we can save your seat for opening night.</p>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-top">
+      <span class="admit">Admit One</span>
+      <span class="no">No. VR-0207-27</span>
+    </div>
+
+    <form class="ticket-form" id="rsvp-form">
+      <div class="field">
+        <label for="name">Guest Name(s)</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="field">
+        <label>Will You Attend?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="attending" value="yes" required> Joyfully Accept</label>
+          <label><input type="radio" name="attending" value="no"> Regretfully Decline</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="guests">Number in Your Party</label>
+        <select id="guests" name="guests">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="notes">Dietary Notes / Song Requests</label>
+        <textarea id="notes" name="notes" placeholder="Let the band know what'll get you on the floor"></textarea>
+      </div>
+      <button type="submit" class="ticket-submit">Submit Your Ticket</button>
+    </form>
+
+    <div id="rsvp-success">
+      Curtain Call Confirmed.
+      <small>Thank you — we can't wait to celebrate with you at The Midland.</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="eyebrow">A Production Of Love</div>
+  <div class="credits-roll">
+    <div class="credits-track">
+      <div><b>Starring</b>Victoria Pacheco &amp; Herbert Aldridge</div>
+      <div><b>Venue</b>The Midland Hotel, Chicago</div>
+      <div><b>Date</b>February 7, 2027</div>
+      <div><b>Wardrobe</b>Jewel Tones, Black Tie</div>
+      <div><b>Score</b>A Live Brass Band</div>
+      <div><b>Special Thanks</b>To Everyone in This Room</div>
+      <div><b>Starring</b>Victoria Pacheco &amp; Herbert Aldridge</div>
+      <div><b>Venue</b>The Midland Hotel, Chicago</div>
+    </div>
+  </div>
+  <div class="fin">Fin.</div>
+  <div class="tiny">The Velvet Rose · 02.07.2027</div>
+</footer>
+
+<script>
+  // Curtain intro
+  window.addEventListener('load', () => {
+    const curtain = document.getElementById('curtain');
+    setTimeout(() => curtain.classList.add('open'), 500);
+    setTimeout(() => curtain.classList.add('hide'), 2400);
+  });
+
+  // Twinkling marquee bulbs
+  (function(){
+    const bulbs = document.getElementById('bulbs');
+    const count = 26;
+    for(let i=0;i<count;i++){
+      const s = document.createElement('span');
+      const angle = (i/count) * Math.PI * 2;
+      const rx = 50, ry = 50;
+      const x = 50 + rx*Math.cos(angle);
+      const y = 50 + ry*Math.sin(angle);
+      s.style.left = x+'%';
+      s.style.top = y+'%';
+      s.style.animationDelay = (Math.random()*2)+'s';
+      bulbs.appendChild(s);
+    }
+  })();
+
+  // Countdown to Feb 7 2027, 3:00 PM (ceremony)
+  (function(){
+    const target = new Date('2027-02-07T15:00:00-06:00').getTime();
+    function tick(){
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // Music toggle
+  (function(){
+    const btn = document.getElementById('music-toggle');
+    const audio = document.getElementById('bgm');
+    btn.addEventListener('click', () => {
+      if(audio.paused){
+        audio.play().catch(()=>{ /* file missing or blocked — silently ignore */ });
+        btn.classList.remove('muted');
+      } else {
+        audio.pause();
+        btn.classList.add('muted');
+      }
+    });
+  })();
+
+  // RSVP form (static — no backend). Replace with real endpoint as needed.
+  document.getElementById('rsvp-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('rsvp-success').style.display = 'block';
+  });
+</script>
+
 </body>
 </html>
